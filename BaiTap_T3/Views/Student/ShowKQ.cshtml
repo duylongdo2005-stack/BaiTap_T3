@@ -1,0 +1,63 @@
+@model BaiTap_T3.Models.Student
+@{
+    ViewData["Title"] = "Kết quả đăng ký";
+    
+    // Map chuyên ngành code to display name for better UI
+    var tenChuyenNganh = Model.ChuyenNganh switch
+    {
+        "CNPM" => "Công nghệ phần mềm (CNPM)",
+        "HTTT" => "Hệ thống thông tin (HTTT)",
+        "ANM" => "An ninh mạng (ANM)",
+        "TTNT" => "Trí tuệ nhân tạo (TTNT)",
+        "MMT" => "Mạng máy tính (MMT)",
+        _ => Model.ChuyenNganh
+    };
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-success text-white text-center py-3">
+                <h3 class="font-weight-light my-2">Đăng ký thành công!</h3>
+            </div>
+            <div class="card-body p-5 text-center">
+                <div class="mb-4">
+                    <h4 class="text-primary mb-3">
+                        Cảm ơn bạn <strong>@Model.MSSV</strong> - <strong>@Model.HoTen</strong>
+                    </h4>
+                    <p class="lead">
+                        đã đăng ký chuyên ngành <strong class="text-info">@tenChuyenNganh</strong>
+                    </p>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="alert alert-info py-3" role="alert">
+                    <p class="mb-0 fs-5">
+                        Số lượng sv đã đăng ký ngành giống bạn là : <strong>@ViewBag.SoLuongCungNganh</strong>
+                    </p>
+                </div>
+
+                <div class="mt-4">
+                    <a asp-action="Index" class="btn btn-outline-primary px-4 py-2">
+                        Quay lại trang đăng ký
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .card {
+        border-radius: 15px;
+    }
+    .card-header {
+        border-top-left-radius: 15px !important;
+        border-top-right-radius: 15px !important;
+        background: linear-gradient(45deg, #198754, #20c997) !important;
+    }
+</style>

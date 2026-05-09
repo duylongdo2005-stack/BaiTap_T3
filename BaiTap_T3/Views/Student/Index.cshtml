@@ -1,0 +1,71 @@
+@model BaiTap_T3.Models.Student
+@{
+    ViewData["Title"] = "Đăng ký chuyên ngành";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h3 class="font-weight-light my-2">Đăng ký chuyên ngành CNTT</h3>
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="Student" asp-action="ShowKQ" method="post">
+                    <div class="form-floating mb-3">
+                        <input asp-for="MSSV" class="form-control" id="inputMSSV" placeholder="Nhập MSSV" required />
+                        <label for="inputMSSV">Mã số sinh viên (MSSV)</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="HoTen" class="form-control" id="inputHoTen" placeholder="Nhập Họ Tên" required />
+                        <label for="inputHoTen">Họ và Tên</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="DiemTB" type="number" step="0.01" class="form-control" id="inputDiemTB" placeholder="Nhập Điểm TB" required />
+                        <label for="inputDiemTB">Điểm trung bình (TB)</label>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <select asp-for="ChuyenNganh" class="form-select" id="selectChuyenNganh" aria-label="Chọn chuyên ngành" required>
+                            <option value="" disabled selected>-- Vui lòng chọn chuyên ngành --</option>
+                            <option value="CNPM">Công nghệ phần mềm (CNPM)</option>
+                            <option value="HTTT">Hệ thống thông tin (HTTT)</option>
+                            <option value="ANM">An ninh mạng (ANM)</option>
+                            <option value="TTNT">Trí tuệ nhân tạo (TTNT)</option>
+                            <option value="MMT">Mạng máy tính (MMT)</option>
+                        </select>
+                        <label for="selectChuyenNganh">Chuyên ngành</label>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                        <button type="submit" class="btn btn-primary w-100 py-2 fs-5">Đăng ký</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .card {
+        border-radius: 15px;
+    }
+    .card-header {
+        border-top-left-radius: 15px !important;
+        border-top-right-radius: 15px !important;
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0) !important;
+    }
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(13, 110, 253, 0.4);
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #0dcaf0;
+        box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.25);
+    }
+</style>
